@@ -1,65 +1,78 @@
-import Image from "next/image";
+import MerchantStage from "@/components/MerchantStage";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <div className="top-bar">
+        <div className="brand">
+          <div className="brand-mark">H</div>
+          <div className="brand-text">
+            <div className="brand-name">
+              Hydrogen<em>AI</em>
+            </div>
+            <div className="brand-sub">Merchant Assistant · v1</div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="demo-pill">
+          <span className="pulse-dot"></span>
+          Live · Powered by Claude
         </div>
-      </main>
-    </div>
+      </div>
+
+      <section className="hero">
+        <h1>
+          Every merchant query, <em>answered in under two minutes.</em>
+        </h1>
+        <p>
+          An AI assistant that lives where Nigerian merchants already are — WhatsApp. Speaks
+          English and Pidgin. Resolves settlement queries, terminal errors and reconciliation
+          requests autonomously. Escalates the cases that genuinely need a human, with full
+          context attached.
+        </p>
+      </section>
+
+      <MerchantStage />
+
+      <section className="kpi-strip">
+        <div className="kpi-strip-title">
+          Projected impact at <em>11,000 merchants</em>
+        </div>
+        <div className="kpi-strip-sub">Modeled on current ticket mix · 90-day production rollout</div>
+        <div className="kpi-grid">
+          <div className="kpi">
+            <div className="kpi-lbl">Tier-1 query automation</div>
+            <div className="kpi-val">
+              <em>
+                80<span style={{ fontSize: 24 }}>%</span>
+              </em>
+            </div>
+            <div className="kpi-trend">↑ from 15% baseline</div>
+          </div>
+          <div className="kpi">
+            <div className="kpi-lbl">Avg response time</div>
+            <div className="kpi-val">
+              &lt; 2<span style={{ fontSize: 18, color: "var(--text-muted)" }}>min</span>
+            </div>
+            <div className="kpi-trend">↓ from 15min baseline</div>
+          </div>
+          <div className="kpi">
+            <div className="kpi-lbl">Annual support savings</div>
+            <div className="kpi-val">
+              ₦<em>180M</em>
+            </div>
+            <div className="kpi-trend">50% of ₦360M base</div>
+          </div>
+          <div className="kpi">
+            <div className="kpi-lbl">Languages supported</div>
+            <div className="kpi-val">4</div>
+            <div className="kpi-trend">EN · Pidgin · YO · IG</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <em>HydrogenAI Merchant Assistant</em> · v1 functional · January 2026
+      </footer>
+    </>
   );
 }
